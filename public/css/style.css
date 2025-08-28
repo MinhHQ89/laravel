@@ -1,0 +1,413 @@
+/* ======================================== */
+/* RESET AND BASE STYLES */
+/* ======================================== */
+/* 
+    CSS Reset to ensure consistent styling across browsers.
+    Sets default margins, padding, and box-sizing for all elements.
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f9fa;
+}
+
+/* ======================================== */
+/* LAYOUT CONTAINER */
+/* ======================================== */
+/* 
+    Main container that centers content and sets maximum width.
+    Provides consistent padding and responsive behavior.
+*/
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+/* ======================================== */
+/* PAGE HEADER */
+/* ======================================== */
+/* 
+    Page title header with blue accent border.
+    Centered text with consistent spacing.
+*/
+header {
+    text-align: center;
+    padding: 1rem 0;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #007bff;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #007bff;
+    font-weight: 700;
+}
+
+/* ======================================== */
+/* MAIN LAYOUT - 2 COLUMN DESIGN */
+/* ======================================== */
+/* 
+    The main layout uses flexbox to create a 2-column design:
+    - Left column (32%): Form for creating/editing users
+    - Right column (68%): Table displaying all users
+    
+    This provides an efficient single-page CRUD interface.
+*/
+main {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+/* ======================================== */
+/* FORM SECTION - LEFT COLUMN (32%) */
+/* ======================================== */
+/* 
+    Form section positioned on the left side.
+    Fixed width (32%) with maximum width constraint.
+    White background with subtle shadow and rounded corners.
+*/
+.form {
+    flex: 0 0 32%;
+    max-width: 400px;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.form h2 {
+    margin-bottom: 1rem;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #555;
+}
+
+/* ======================================== */
+/* FORM INPUT STYLING */
+/* ======================================== */
+/* 
+    Enhanced input styling with consistent appearance.
+    Smooth transitions and focus states for better UX.
+    Single source of truth for all form inputs.
+*/
+.form-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* ======================================== */
+/* BUTTON STYLES - UNIFIED BASE */
+/* ======================================== */
+/* 
+    Unified button styling for consistent appearance.
+    All buttons share the same base styles with color variations.
+    Smooth transitions and hover effects for better interactivity.
+*/
+.btn, .action-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #6c757d;
+    border: 2px solid #6c757d;
+}
+
+.btn-outline:hover {
+    background-color: #6c757d;
+    color: white;
+}
+
+
+
+.btn-danger {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+
+
+
+
+/* ======================================== */
+/* LIST SECTION - RIGHT COLUMN (68%) */
+/* ======================================== */
+/* 
+    List section positioned on the right side.
+    Flexible width (68%) to fill remaining space.
+    White background with subtle shadow and rounded corners.
+    Contains the users table for data display.
+*/
+.list {
+    flex: 1;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.list h2 {
+    margin-bottom: 1rem;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th, td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #e9ecef;
+}
+
+th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #495057;
+}
+
+tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* ======================================== */
+/* FORM VALIDATION INDICATORS */
+/* ======================================== */
+/* 
+    Visual indicators for required fields.
+    Red asterisk (*) to show mandatory input fields.
+*/
+.required-star {
+    color: red;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+/* ======================================== */
+/* ERROR MESSAGE STYLING */
+/* ======================================== */
+/* 
+    Error message display below form inputs.
+    Red text color with consistent spacing and sizing.
+    Background and border for better visibility.
+    Hidden by default, shown when validation fails.
+*/
+.error-message {
+    font-size: 0.875rem;
+    color: #dc2626;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 4px;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* ======================================== */
+/* MODAL COMPONENT */
+/* ======================================== */
+/* 
+    Modal overlay for confirmation dialogs.
+    Full-screen overlay with semi-transparent background.
+    High z-index ensures modal appears above other content.
+*/
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 15% auto;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.modal-content h3 {
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.modal-content p {
+    margin-bottom: 1.5rem;
+    color: #666;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+/* ======================================== */
+/* NOTIFICATION SYSTEM */
+/* ======================================== */
+/* 
+    Toast-style notifications for user feedback.
+    Fixed positioning in top-right corner.
+    Higher z-index than modal for proper layering.
+    Auto-hide functionality handled by JavaScript.
+    Smooth slide-in animation from right side.
+*/
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 1rem 1.5rem;
+    border-radius: 6px;
+    color: white;
+    font-weight: 500;
+    z-index: 1001;
+    display: none;
+    animation: slideInRight 0.3s ease;
+}
+
+.notification.success {
+    background-color: #10b981;
+}
+
+.notification.error {
+    background-color: #ef4444;
+}
+
+/* ======================================== */
+/* ACTION BUTTONS - UNIFIED WITH MAIN BUTTONS */
+/* ======================================== */
+/* 
+    Action buttons in table rows.
+    Unified styling with main buttons for consistency.
+*/
+.actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-btn.edit {
+    background-color: #007bff;
+    color: white;
+}
+
+.action-btn.edit:hover {
+    background-color: #0056b3;
+}
+
+.action-btn.delete {
+    background-color: #dc3545;
+    color: white;
+}
+
+.action-btn.delete:hover {
+    background-color: #c82333;
+}
+
+/* ======================================== */
+/* NO DATA MESSAGE */
+/* ======================================== */
+/* 
+    Styling for empty table state.
+    Centered text with subtle styling.
+*/
+.no-data {
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    padding: 2rem;
+}
+
+/* ======================================== */
+/* ANIMATION KEYFRAMES */
+/* ======================================== */
+/* 
+    Smooth slide-in animation for notifications.
+    Slides in from right side with fade-in effect.
+*/
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
